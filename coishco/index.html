@@ -195,6 +195,7 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--muted)
 // buscar: lo que se envía a Google Maps para la ruta (nombre + dirección o código plus).
 // c1 y c2: colores del restaurante (#RRGGBB). paleta: colores que se ven en su foto.
 // sticker: frase corta que se pega sobre la foto. precio puede quedar vacío: "".
+// facebook: enlace a su página de Facebook (el botón "Conoce más" lo abre). Si queda vacío o no está, abre su ficha de Google Maps.
 const RESTAURANTES = [
   { id: "noemi", nombre: "Cevichería Noemi", tipo: "Marisquería", grupo: "mar", rating: 4.4, opiniones: 92, precio: "S/ 40 a 60",
     direccion: "Jr. Buenos Aires 560", telefono: "", servicios: "Consumo en el lugar, para llevar y delivery",
@@ -255,6 +256,7 @@ const rollo = document.getElementById("rollo");
 const main = document.getElementById("main");
 const dots = document.getElementById("dots");
 const WHATSAPP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
+const FB = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg>';
 const INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>';
 const FLECHA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>';
 
@@ -297,8 +299,14 @@ RESTAURANTES.forEach((r, i) => {
   s.querySelectorAll("h2").forEach(h => h.textContent = r.nombre);
   s.querySelector(".tag").textContent = r.tipo;
   const mas = s.querySelector(".mas");
-  mas.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(r.buscar);
-  mas.setAttribute("aria-label", "Conoce más de " + r.nombre + " en Google Maps");
+  if (r.facebook) {
+    mas.href = r.facebook;
+    mas.querySelector("svg").outerHTML = FB;
+    mas.setAttribute("aria-label", "Conoce más de " + r.nombre + " en Facebook");
+  } else {
+    mas.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(r.buscar);
+    mas.setAttribute("aria-label", "Conoce más de " + r.nombre + " en Google Maps");
+  }
   s.querySelector(".dir").textContent = r.direccion;
   if (r.precio) s.querySelector(".prv").textContent = r.precio + " por persona"; else s.querySelector(".pr").hidden = true;
   s.querySelector(".sv").textContent = r.servicios;
